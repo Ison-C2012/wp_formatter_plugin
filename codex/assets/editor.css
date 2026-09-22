@@ -1,0 +1,4 @@
+.wpf-panel { padding: 12px; }
+.wpf-panel .button { margin: 3px; }
+.wpf-finding { border-top: 1px solid #ddd; padding: 8px 0; overflow-wrap: anywhere; }
+.wpf-panel [role=status] { font-weight: 600; }

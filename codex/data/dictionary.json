@@ -1,0 +1,5 @@
+[
+  { "variant": "予め", "preferred": "あらかじめ", "note": "ひらがなに統一" },
+  { "variant": "行なう", "preferred": "行う", "note": "送り仮名を統一" },
+  { "variant": "ユーザ", "preferred": "ユーザー", "note": "長音符を付ける" }
+]

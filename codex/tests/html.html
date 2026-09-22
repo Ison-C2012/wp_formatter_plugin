@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Formatter HTML tests</title>
+<pre id="result"></pre><script src="../assets/formatter.js"></script><script>
+const F = WPFFormatter;
+const tests = [
+ ['属性とコード', '<p><a href="https://example.com">ABC</a><code>A(1)</code></p>', [], '<p><a href="https://example.com">ＡＢＣ</a><code>A(1)</code></p>'],
+ ['装飾をまたぐ辞書', '<p>予<strong>め</strong>確認</p>', [{variant:'予め', preferred:'あらかじめ'}], '<p>あらかじめ<strong></strong>確認</p>'],
+ ['数値の装飾', '<p>１<b>２</b></p>', [], '<p>12<b></b></p>'],
+ ['ショートコード', '<p>[thing id="123"]ABC[/thing]</p>', [], '<p>[thing id="123"]ＡＢＣ[/thing]</p>'],
+ ['URL', '<p>https://example.com/a?x=1</p>', [], '<p>https://example.com/a?x=1</p>']
+];
+for (const [name,input,rows,expected] of tests) {
+ const actual = F.html(input,rows).value;
+ document.getElementById('result').textContent += (actual === expected ? 'PASS ' : 'FAIL ') + name + '\n';
+ if (actual !== expected) throw new Error(name + ': ' + actual);
+ if (F.html(actual,rows).value !== actual) throw new Error('繰り返し適用: ' + name);
+}
+</script>
